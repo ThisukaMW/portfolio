@@ -3,7 +3,7 @@ import { Reveal, SectionHeading } from "./reveal";
 
 export function Skills() {
   return (
-    <section id="skills" className="relative mx-auto max-w-6xl px-5 py-28 md:px-8 md:py-40">
+    <section id="skills" className="relative mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-32">
       <SectionHeading
         index="04"
         eyebrow="Toolbox"

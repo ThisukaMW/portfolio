@@ -100,7 +100,7 @@ function ProjectCard({ p, i }: { p: Project; i: number }) {
 
 export function Projects() {
   return (
-    <section id="work" className="relative mx-auto max-w-6xl px-5 py-28 md:px-8 md:py-40">
+    <section id="work" className="relative mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-32">
       <SectionHeading
         index="02"
         eyebrow="Selected work"

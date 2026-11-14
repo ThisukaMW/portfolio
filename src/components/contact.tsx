@@ -26,8 +26,8 @@ export function Contact() {
   ];
 
   return (
-    <section id="contact" className="relative px-5 pb-10 pt-16 md:px-8 md:pt-40">
-      <div className="mx-auto max-w-6xl">
+    <section id="contact" className="relative pb-10 pt-20 md:pt-32">
+      <div className="mx-auto max-w-6xl px-5 md:px-8">
         <Reveal>
           <p className="mb-4 font-mono text-sm text-muted">
             <span className="text-accent-2">06</span> / Contact
