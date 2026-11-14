@@ -12,14 +12,12 @@ const focusRing =
 // The one place each project's own colour appears: its headline number
 function MetricPanel({ p }: { p: Project }) {
   return (
-    <div className="order-first flex min-h-[160px] flex-col justify-between gap-6 rounded-xl border border-line bg-surface-2 p-5 lg:order-none lg:min-h-[240px] lg:p-7">
+    <div className="rounded-xl border border-line bg-surface-2 p-5 lg:col-start-2 lg:row-start-1 lg:p-7">
       <span className="font-mono text-xs text-muted">{p.name}</span>
-      <div>
-        <p className="text-5xl font-medium tabular-nums tracking-[-0.03em] md:text-7xl" style={{ color: p.color }}>
-          {p.metric.value}
-        </p>
-        <p className="mt-2 text-sm text-fg/80 md:text-base">{p.metric.label}</p>
-      </div>
+      <p className="mt-6 text-5xl font-medium tabular-nums tracking-[-0.03em] md:text-6xl" style={{ color: p.color }}>
+        {p.metric.value}
+      </p>
+      <p className="mt-2 text-sm text-fg/80 md:text-base">{p.metric.label}</p>
     </div>
   );
 }
@@ -29,8 +27,11 @@ function ProjectCard({ p, i }: { p: Project; i: number }) {
 
   return (
     <article id={p.slug} className="scroll-mt-20 rounded-2xl border border-line bg-surface p-2">
-      <div className="grid grid-cols-1 gap-2 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-6">
-        <div className="flex flex-col p-4 md:p-6">
+      {/* Phones: number, story, then stack and links. Desktop: story on the left, number with stack and links on the right */}
+      <div className="grid grid-cols-1 gap-2 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:gap-x-6">
+        <MetricPanel p={p} />
+
+        <div className="flex flex-col p-4 md:p-6 lg:col-start-1 lg:row-span-2 lg:row-start-1">
           <div className="flex flex-wrap items-center gap-3">
             <span className="font-mono text-sm text-muted tabular-nums">{String(i + 1).padStart(2, "0")}</span>
             {p.badge && (
@@ -61,16 +62,19 @@ function ProjectCard({ p, i }: { p: Project; i: number }) {
               {expanded ? "Show less" : `Show ${p.points.length - 2} more`}
             </button>
           )}
+        </div>
 
-          <div className="mt-6 flex flex-wrap gap-2">
+        <div className="px-4 pb-4 md:px-6 md:pb-6 lg:col-start-2 lg:row-start-2 lg:px-7 lg:pt-6">
+          <p className="font-mono text-xs text-muted">Built with</p>
+          <div className="mt-3 flex flex-wrap gap-2">
             {p.stack.map((s) => (
-              <span key={s} className="rounded-md border border-line px-2 py-1 font-mono text-xs leading-4 text-muted">
+              <span key={s} className="rounded-md border border-line px-2 py-1 font-mono text-xs leading-4 text-fg/80">
                 {s}
               </span>
             ))}
           </div>
 
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-6 flex flex-wrap gap-3">
             {p.live && (
               <a
                 href={p.live}
@@ -91,8 +95,6 @@ function ProjectCard({ p, i }: { p: Project; i: number }) {
             </a>
           </div>
         </div>
-
-        <MetricPanel p={p} />
       </div>
     </article>
   );
