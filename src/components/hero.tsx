@@ -4,7 +4,7 @@ import { MotionConfig, motion } from "motion/react";
 import { ArrowDown, Download } from "lucide-react";
 import { profile, rotatingWords } from "@/data/portfolio";
 import { GithubIcon, LinkedinIcon } from "./icons";
-import { Portrait } from "./portrait";
+import { Avatar, Portrait, SpecList } from "./portrait";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -33,14 +33,18 @@ export function Hero() {
           className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-12 px-5 md:px-8 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-16"
         >
           <div>
-            <motion.a
-              variants={rise}
-              href="#contact"
-              className={`inline-flex items-center gap-2 rounded-md text-sm text-muted transition-colors duration-150 hover:text-fg ${focusRing}`}
-            >
-              <span aria-hidden className="h-2 w-2 rounded-full bg-[#4cc38a]" />
-              {profile.status}
-            </motion.a>
+            <motion.div variants={rise} className="flex items-center gap-4">
+              <div className="sm:hidden">
+                <Avatar />
+              </div>
+              <a
+                href="#contact"
+                className={`inline-flex items-center gap-2 rounded-md text-sm text-muted transition-colors duration-150 hover:text-fg ${focusRing}`}
+              >
+                <span aria-hidden className="h-2 w-2 shrink-0 rounded-full bg-[#4cc38a]" />
+                {profile.status}
+              </a>
+            </motion.div>
 
             <motion.h1
               variants={rise}
@@ -99,9 +103,14 @@ export function Hero() {
                 ))}
               </div>
             </motion.div>
+
+            {/* Phones get the photo as the avatar above, so the spec rows sit here instead of under the big card */}
+            <motion.div variants={rise} className="mt-8 border-t border-line pt-6 sm:hidden">
+              <SpecList />
+            </motion.div>
           </div>
 
-          <motion.div variants={rise}>
+          <motion.div variants={rise} className="hidden sm:block">
             <Portrait />
           </motion.div>
         </motion.div>
