@@ -50,7 +50,7 @@ export const projects: Project[] = [
     slug: "resolvex",
     name: "ResolveX",
     title: "Real-time delivery fault detection & resolution",
-    badge: "🏆 Champions · CodeArena'26",
+    badge: "Champions · CodeArena'26",
     color: "#f5b942",
     metric: { value: "4", label: "ML models in production" },
     stack: ["FastAPI", "React", "Supabase", "scikit-learn", "XGBoost", "Gemini Vision"],
