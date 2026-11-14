@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useInView, useMotionValue, useSpring, useTransform } from "motion/react";
-import { useEffect, useRef, type ReactNode, type PointerEvent } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 
 export function Reveal({
   children,
@@ -65,11 +65,4 @@ export function Counter({ value, decimals = 0 }: { value: number; decimals?: num
   }, [inView, mv, value]);
 
   return <motion.span ref={ref}>{text}</motion.span>;
-}
-
-// Sets --mx/--my on the element so `.spotlight` can follow the cursor.
-export function trackSpotlight(e: PointerEvent<HTMLElement>) {
-  const r = e.currentTarget.getBoundingClientRect();
-  e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`);
-  e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
 }
