@@ -1,69 +1,21 @@
 "use client";
 
-import { AnimatePresence, motion, useMotionValue, useScroll, useSpring, useTransform } from "motion/react";
+import { MotionConfig, motion, useMotionValue, useSpring } from "motion/react";
 import { ArrowDown, Download } from "lucide-react";
-import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode, type PointerEvent } from "react";
+import type { PointerEvent, ReactNode } from "react";
 import { profile, rotatingWords } from "@/data/portfolio";
 import { GithubIcon, LinkedinIcon } from "./icons";
-import { ParticleField } from "./particle-field";
 import { Portrait } from "./portrait";
 
-const desktopQuery = "(min-width: 1024px)";
+const ease = [0.22, 1, 0.36, 1] as const;
 
-function useIsDesktop() {
-  return useSyncExternalStore(
-    (onChange) => {
-      const mq = window.matchMedia(desktopQuery);
-      mq.addEventListener("change", onChange);
-      return () => mq.removeEventListener("change", onChange);
-    },
-    () => window.matchMedia(desktopQuery).matches,
-    () => false,
-  );
+// "route optimizers, ML-powered platforms, RAG pipelines and offline-first apps"
+function joinList(items: string[]) {
+  return items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`;
 }
+const builds = joinList(rotatingWords.filter((w) => w !== "secure systems"));
 
-function SplitName({ text, delay }: { text: string; delay: number }) {
-  return (
-    <span className="inline-block overflow-hidden whitespace-nowrap pb-[0.08em] align-bottom">
-      {text.split("").map((ch, i) => (
-        <motion.span
-          key={i}
-          initial={{ y: "110%", rotate: 8 }}
-          animate={{ y: "0%", rotate: 0 }}
-          transition={{ duration: 0.9, delay: delay + i * 0.035, ease: [0.22, 1, 0.36, 1] }}
-          className="inline-block"
-        >
-          {ch}
-        </motion.span>
-      ))}
-    </span>
-  );
-}
-
-function RotatingWord() {
-  const [i, setI] = useState(0);
-  useEffect(() => {
-    const id = setInterval(() => setI((n) => (n + 1) % rotatingWords.length), 2400);
-    return () => clearInterval(id);
-  }, []);
-  return (
-    <span className="relative inline-grid overflow-hidden align-bottom">
-      <AnimatePresence mode="popLayout" initial={false}>
-        <motion.span
-          key={rotatingWords[i]}
-          initial={{ y: "100%", opacity: 0 }}
-          animate={{ y: "0%", opacity: 1 }}
-          exit={{ y: "-100%", opacity: 0 }}
-          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="text-gradient whitespace-nowrap font-semibold"
-        >
-          {rotatingWords[i]}
-        </motion.span>
-      </AnimatePresence>
-    </span>
-  );
-}
-
+// Still used by the contact section
 export function Magnetic({ children, className }: { children: ReactNode; className?: string }) {
   const x = useMotionValue(0);
   const y = useMotionValue(0);
@@ -89,128 +41,95 @@ export function Magnetic({ children, className }: { children: ReactNode; classNa
   );
 }
 
+const rise = {
+  hidden: { opacity: 0, y: 8 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.4, ease } },
+};
+
+const focusRing =
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-2 focus-visible:ring-offset-2 focus-visible:ring-offset-bg";
+
 export function Hero() {
-  const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], [0, 160]);
-  const opacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
-  const isDesktop = useIsDesktop();
-
   return (
-    <section ref={ref} id="top" className="relative flex min-h-svh items-center overflow-hidden pb-16 pt-28 md:pb-20 md:pt-32">
-      {/* Background layers */}
-      <ParticleField />
-      <div className="pointer-events-none absolute -left-40 top-20 h-[500px] w-[500px] rounded-full bg-accent/20 blur-[120px]" />
-      <div className="pointer-events-none absolute -right-40 bottom-0 h-[500px] w-[500px] rounded-full bg-accent-2/10 blur-[120px]" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-bg to-transparent" />
+    <MotionConfig reducedMotion="user">
+      <section id="top" className="relative flex min-h-svh items-center pb-16 pt-28 md:pb-24 md:pt-32">
+        <motion.div
+          initial="hidden"
+          animate="show"
+          transition={{ staggerChildren: 0.05, delayChildren: 0.1 }}
+          className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-12 px-5 md:px-8 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-16"
+        >
+          <div>
+            <motion.a
+              variants={rise}
+              href="#contact"
+              className={`inline-flex items-center gap-2 rounded-md text-sm text-muted transition-colors duration-150 hover:text-fg ${focusRing}`}
+            >
+              <span aria-hidden className="h-2 w-2 rounded-full bg-[#4cc38a]" />
+              {profile.status}
+            </motion.a>
 
-      <motion.div
-        // On phones the hero is taller than the screen, so fading it would hide the photo
-        style={isDesktop ? { y, opacity } : undefined}
-        className="relative mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-14 px-5 lg:gap-16 md:px-8 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]"
-      >
-        <div>
-          <motion.a
-            href="#contact"
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3 }}
-            className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-line bg-surface/60 py-1.5 pl-2 pr-4 text-xs backdrop-blur md:mb-8 md:text-sm"
-          >
-            <span className="relative flex h-2.5 w-2.5">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent-3 opacity-75" />
-              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-accent-3" />
-            </span>
-            {profile.status}
-          </motion.a>
+            <motion.h1
+              variants={rise}
+              className="mt-6 text-[2.5rem] font-medium leading-[1.04] tracking-[-0.03em] sm:text-6xl md:mt-8 lg:text-[5rem]"
+            >
+              {profile.firstName}
+              <br />
+              {profile.lastName}
+            </motion.h1>
 
-          <h1 className="font-display text-[13.5vw] md:text-[clamp(2.6rem,7vw,5.75rem)] font-semibold leading-[0.9] tracking-[-0.04em]">
-            <SplitName text={profile.firstName} delay={0.4} />
-            <br />
-            <span className="text-muted/60">
-              <SplitName text={profile.lastName} delay={0.65} />
-            </span>
-          </h1>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1.1, duration: 0.8 }}
-            className="mt-8 max-w-xl"
-          >
-            <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted sm:text-sm sm:tracking-[0.2em]">
+            <motion.p variants={rise} className="mt-6 font-mono text-sm text-muted">
               {profile.role} <span className="text-accent-2">/</span> {profile.focus}
-            </p>
-            <p className="mt-4 text-lg leading-relaxed text-fg/90 md:mt-5 md:text-2xl">
-              I build <RotatingWord />
-              <br className="hidden sm:block" /> that keep working when things go wrong.
-            </p>
-          </motion.div>
+            </motion.p>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1.3, duration: 0.8 }}
-            className="mt-10 flex flex-wrap items-center gap-3"
-          >
-            <Magnetic>
+            <motion.p
+              variants={rise}
+              className="mt-4 max-w-[36rem] text-lg leading-[1.6] text-fg/80 md:text-xl"
+            >
+              I build {builds} that keep working when things go wrong.
+            </motion.p>
+
+            <motion.div variants={rise} className="mt-10 flex flex-wrap items-center gap-3">
               <a
                 href="#work"
-                className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-fg px-7 py-4 font-medium text-bg"
+                className={`inline-flex h-12 items-center gap-2 rounded-lg bg-fg px-5 font-medium text-bg transition-[background-color,transform] duration-150 hover:bg-white active:scale-[0.98] ${focusRing}`}
               >
-                <span className="absolute inset-0 translate-y-full bg-gradient-to-r from-accent via-accent-2 to-accent-3 transition-transform duration-500 group-hover:translate-y-0" />
-                <span className="relative">See my work</span>
-                <ArrowDown className="relative h-4 w-4 transition-transform group-hover:translate-y-0.5" />
+                See my work
+                <ArrowDown className="h-4 w-4" strokeWidth={1.5} />
               </a>
-            </Magnetic>
-            <Magnetic>
               <a
                 href={profile.cv}
                 download
-                className="inline-flex items-center gap-2 rounded-full border border-line bg-surface/50 px-6 py-4 font-medium backdrop-blur transition-colors hover:border-white/25"
+                className={`inline-flex h-12 items-center gap-2 rounded-lg border border-line bg-surface-2 px-5 font-medium shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] transition-[background-color,border-color,transform] duration-150 hover:border-white/15 hover:bg-[#1a1a25] active:scale-[0.98] ${focusRing}`}
               >
-                <Download className="h-4 w-4" /> Download CV
+                <Download className="h-4 w-4 text-muted" strokeWidth={1.5} />
+                Download CV
               </a>
-            </Magnetic>
-            <div className="ml-1 flex gap-2">
-              {[
-                { href: profile.github, icon: GithubIcon, label: "GitHub" },
-                { href: profile.linkedin, icon: LinkedinIcon, label: "LinkedIn" },
-              ].map(({ href, icon: Icon, label }) => (
-                <Magnetic key={label}>
+              <div className="ml-1 flex items-center gap-1">
+                {[
+                  { href: profile.github, icon: GithubIcon, label: "GitHub" },
+                  { href: profile.linkedin, icon: LinkedinIcon, label: "LinkedIn" },
+                ].map(({ href, icon: Icon, label }) => (
                   <a
+                    key={label}
                     href={href}
                     target="_blank"
                     rel="noreferrer"
                     aria-label={label}
-                    className="grid h-14 w-14 place-items-center rounded-full border border-line bg-surface/50 backdrop-blur transition-colors hover:border-white/25 hover:text-accent-2"
+                    className={`grid h-10 w-10 place-items-center rounded-lg text-muted transition-colors duration-150 hover:bg-white/5 hover:text-fg ${focusRing}`}
                   >
-                    <Icon className="h-5 w-5" />
+                    <Icon className="h-[18px] w-[18px]" />
                   </a>
-                </Magnetic>
-              ))}
-            </div>
+                ))}
+              </div>
+            </motion.div>
+          </div>
+
+          <motion.div variants={rise}>
+            <Portrait />
           </motion.div>
-        </div>
-
-        <Portrait />
-      </motion.div>
-
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 2 }}
-        className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 font-mono text-[10px] uppercase tracking-[0.3em] text-muted md:flex"
-      >
-        Scroll
-        <span className="relative h-10 w-px overflow-hidden bg-line">
-          <motion.span
-            animate={{ y: ["-100%", "100%"] }}
-            transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute inset-0 bg-fg"
-          />
-        </span>
-      </motion.div>
-    </section>
+        </motion.div>
+      </section>
+    </MotionConfig>
   );
 }
