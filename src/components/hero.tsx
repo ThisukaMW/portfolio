@@ -1,8 +1,7 @@
 "use client";
 
-import { MotionConfig, motion, useMotionValue, useSpring } from "motion/react";
+import { MotionConfig, motion } from "motion/react";
 import { ArrowDown, Download } from "lucide-react";
-import type { PointerEvent, ReactNode } from "react";
 import { profile, rotatingWords } from "@/data/portfolio";
 import { GithubIcon, LinkedinIcon } from "./icons";
 import { Portrait } from "./portrait";
@@ -14,32 +13,6 @@ function joinList(items: string[]) {
   return items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`;
 }
 const builds = joinList(rotatingWords.filter((w) => w !== "secure systems"));
-
-// Still used by the contact section
-export function Magnetic({ children, className }: { children: ReactNode; className?: string }) {
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-  const sx = useSpring(x, { stiffness: 200, damping: 15 });
-  const sy = useSpring(y, { stiffness: 200, damping: 15 });
-  const onMove = (e: PointerEvent<HTMLDivElement>) => {
-    const r = e.currentTarget.getBoundingClientRect();
-    x.set((e.clientX - r.left - r.width / 2) * 0.3);
-    y.set((e.clientY - r.top - r.height / 2) * 0.3);
-  };
-  return (
-    <motion.div
-      style={{ x: sx, y: sy }}
-      onPointerMove={onMove}
-      onPointerLeave={() => {
-        x.set(0);
-        y.set(0);
-      }}
-      className={className}
-    >
-      {children}
-    </motion.div>
-  );
-}
 
 const rise = {
   hidden: { opacity: 0, y: 8 },

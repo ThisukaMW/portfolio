@@ -52,11 +52,6 @@ body {
   color: var(--color-bg);
 }
 
-/* Temporary: sections still using this read as plain primary text */
-.text-gradient {
-  color: var(--color-fg);
-}
-
 .mask-fade-x {
   mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
 }
