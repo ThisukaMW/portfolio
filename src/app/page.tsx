@@ -1,7 +1,6 @@
 import { About, Marquee } from "@/components/about";
 import { CommandMenu } from "@/components/command-menu";
 import { Contact } from "@/components/contact";
-import { Cursor } from "@/components/cursor";
 import { Experience } from "@/components/experience";
 import { Hero } from "@/components/hero";
 import { Nav } from "@/components/nav";
@@ -14,7 +13,6 @@ export default function Home() {
   return (
     <>
       <SmoothScroll />
-      <Cursor />
       <CommandMenu />
       <Nav />
       <main>

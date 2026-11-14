@@ -6,7 +6,7 @@ import { useEffect, useRef, type ReactNode, type PointerEvent } from "react";
 export function Reveal({
   children,
   delay = 0,
-  y = 28,
+  y = 8,
   className,
 }: {
   children: ReactNode;
@@ -16,10 +16,10 @@ export function Reveal({
 }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y, filter: "blur(8px)" }}
-      whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+      initial={{ opacity: 0, y }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.8, delay, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.4, delay, ease: [0.22, 1, 0.36, 1] }}
       className={className}
     >
       {children}
@@ -39,24 +39,16 @@ export function SectionHeading({
   children?: ReactNode;
 }) {
   return (
-    <div className="mb-10 md:mb-20">
+    <div className="mb-10 md:mb-16">
       <Reveal>
-        <p className="mb-5 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.25em] text-muted">
-          <span className="text-accent-2">{index}</span>
-          <span className="h-px w-10 bg-line" />
-          {eyebrow}
+        <p className="mb-4 font-mono text-sm text-muted">
+          <span className="text-accent-2">{index}</span> / {eyebrow}
         </p>
-      </Reveal>
-      <Reveal delay={0.08}>
-        <h2 className="max-w-4xl font-display text-[1.9rem] font-semibold leading-[1.05] tracking-tight md:text-6xl">
+        <h2 className="max-w-4xl text-3xl font-medium leading-[1.12] tracking-[-0.02em] text-muted md:text-5xl">
           {title}
         </h2>
+        {children && <div className="mt-4 max-w-2xl text-base leading-relaxed text-fg/75 md:mt-6 md:text-lg">{children}</div>}
       </Reveal>
-      {children && (
-        <Reveal delay={0.16}>
-          <div className="mt-5 max-w-2xl text-base text-muted md:mt-6 md:text-lg">{children}</div>
-        </Reveal>
-      )}
     </div>
   );
 }
