@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
 import { Menu, X } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 export const sections = [
   { id: "about", label: "About" },
@@ -21,7 +21,28 @@ export function Nav() {
   const { scrollY } = useScroll();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [active, setActive] = useState<string | null>(null);
   useMotionValueEvent(scrollY, "change", (v) => setScrolled(v > 40));
+
+  // Highlight the link for whichever section crosses the middle of the screen
+  useEffect(() => {
+    const els = sections.map((s) => document.getElementById(s.id)).filter((el): el is HTMLElement => !!el);
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) if (e.isIntersecting) setActive(e.target.id);
+      },
+      { rootMargin: "-45% 0px -50% 0px" },
+    );
+    els.forEach((el) => io.observe(el));
+    const onTop = () => {
+      if (window.scrollY < 200) setActive(null);
+    };
+    window.addEventListener("scroll", onTop, { passive: true });
+    return () => {
+      io.disconnect();
+      window.removeEventListener("scroll", onTop);
+    };
+  }, []);
 
   const openPalette = () => window.dispatchEvent(new Event("open-command"));
   const solid = scrolled || open;
@@ -46,7 +67,10 @@ export function Nav() {
             <li key={s.id}>
               <a
                 href={`#${s.id}`}
-                className={`flex h-8 items-center rounded-md px-3 text-sm text-muted transition-colors duration-150 hover:bg-white/5 hover:text-fg ${focusRing}`}
+                aria-current={active === s.id ? "location" : undefined}
+                className={`flex h-8 items-center rounded-md px-3 text-sm transition-colors duration-150 hover:bg-white/5 hover:text-fg ${
+                  active === s.id ? "text-fg" : "text-muted"
+                } ${focusRing}`}
               >
                 {s.label}
               </a>
@@ -93,7 +117,10 @@ export function Nav() {
                 <a
                   href={`#${s.id}`}
                   onClick={() => setOpen(false)}
-                  className={`flex h-11 items-center rounded-lg px-3 text-base text-fg/90 transition-colors duration-150 hover:bg-white/5 ${focusRing}`}
+                  aria-current={active === s.id ? "location" : undefined}
+                  className={`flex h-11 items-center rounded-lg px-3 text-base transition-colors duration-150 hover:bg-white/5 ${
+                    active === s.id ? "bg-white/5 text-fg" : "text-fg/70"
+                  } ${focusRing}`}
                 >
                   {s.label}
                 </a>

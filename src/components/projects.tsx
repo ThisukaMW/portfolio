@@ -26,7 +26,10 @@ function ProjectCard({ p, i }: { p: Project; i: number }) {
   const [expanded, setExpanded] = useState(false);
 
   return (
-    <article id={p.slug} className="scroll-mt-20 rounded-2xl border border-line bg-surface p-2">
+    <article
+      id={p.slug}
+      className="scroll-mt-20 rounded-2xl border border-line bg-surface p-2 transition-colors duration-150 hover:border-white/15"
+    >
       {/* Phones: number, story, then stack and links. Desktop: story on the left, number with stack and links on the right */}
       <div className="grid grid-cols-1 gap-2 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:gap-x-6">
         <MetricPanel p={p} />
