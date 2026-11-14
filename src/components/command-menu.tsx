@@ -81,19 +81,20 @@ export function CommandMenu() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
+          transition={{ duration: 0.16 }}
           onClick={() => setOpen(false)}
           className="fixed inset-0 z-[90] flex items-start justify-center bg-black/60 px-4 pt-[15vh] backdrop-blur-sm"
         >
           <motion.div
-            initial={{ opacity: 0, scale: 0.96, y: -10 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.96, y: -10 }}
-            transition={{ type: "spring", stiffness: 400, damping: 30 }}
+            initial={{ opacity: 0, y: -6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-lg overflow-hidden rounded-2xl border border-line bg-surface shadow-2xl"
+            className="w-full max-w-lg overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_16px_48px_rgba(0,0,0,0.5)]"
           >
             <div className="flex items-center gap-3 border-b border-line px-4">
-              <Search className="h-4 w-4 text-muted" />
+              <Search className="h-4 w-4 text-muted" strokeWidth={1.5} />
               <input
                 autoFocus
                 value={query}
@@ -112,28 +113,29 @@ export function CommandMenu() {
                     select(filtered[active]);
                   }
                 }}
-                placeholder="Type a command or search…"
+                placeholder="Search"
+                aria-label="Search commands"
                 className="h-14 flex-1 bg-transparent text-[15px] outline-none placeholder:text-muted"
               />
-              <kbd className="rounded border border-line px-1.5 py-0.5 font-mono text-[10px] text-muted">ESC</kbd>
+              <kbd className="rounded border border-line bg-surface-2 px-1.5 py-0.5 font-mono text-xs leading-4 text-muted">Esc</kbd>
             </div>
             <ul className="max-h-[50vh] overflow-y-auto p-2" data-lenis-prevent>
-              {filtered.length === 0 && <li className="px-3 py-8 text-center text-sm text-muted">No results.</li>}
+              {filtered.length === 0 && <li className="px-3 py-8 text-center text-sm text-muted">No results</li>}
               {filtered.map((it, i) => {
                 const header = it.group !== lastGroup ? it.group : null;
                 lastGroup = it.group;
                 const Icon = it.icon;
                 return (
                   <li key={it.label}>
-                    {header && <p className="px-3 pb-1 pt-3 font-mono text-[10px] uppercase tracking-[0.2em] text-muted">{header}</p>}
+                    {header && <p className="px-3 pb-2 pt-4 font-mono text-xs text-muted">{header}</p>}
                     <button
                       onMouseEnter={() => setActive(i)}
                       onClick={() => select(it)}
-                      className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm ${
+                      className={`flex h-10 w-full items-center gap-3 rounded-lg px-3 text-left text-sm ${
                         i === active ? "bg-white/[0.07] text-fg" : "text-fg/80"
                       }`}
                     >
-                      <Icon className="h-4 w-4 text-muted" />
+                      <Icon className="h-4 w-4 shrink-0 text-muted" />
                       <span className="flex-1">{it.label}</span>
                       {i === active && <CornerDownLeft className="h-3.5 w-3.5 text-muted" />}
                     </button>
