@@ -25,7 +25,7 @@ const focusRing =
 export function Hero() {
   return (
     <MotionConfig reducedMotion="user">
-      <section id="top" className="relative flex min-h-svh items-center pb-16 pt-28 md:pb-24 md:pt-32">
+      <section id="top" className="relative flex min-h-svh items-center pb-16 pt-24 md:pb-24 md:pt-32">
         <motion.div
           initial="hidden"
           animate="show"
@@ -51,7 +51,7 @@ export function Hero() {
               {profile.lastName}
             </motion.h1>
 
-            <motion.p variants={rise} className="mt-6 font-mono text-sm text-muted">
+            <motion.p variants={rise} className="mt-6 font-mono text-[13px] text-muted sm:text-sm">
               {profile.role} <span className="text-accent-2">/</span> {profile.focus}
             </motion.p>
 
@@ -62,23 +62,26 @@ export function Hero() {
               I build {builds} that keep working when things go wrong.
             </motion.p>
 
-            <motion.div variants={rise} className="mt-10 flex flex-wrap items-center gap-3">
-              <a
-                href="#work"
-                className={`inline-flex h-12 items-center gap-2 rounded-lg bg-fg px-5 font-medium text-bg transition-[background-color,transform] duration-150 hover:bg-white active:scale-[0.98] ${focusRing}`}
-              >
-                See my work
-                <ArrowDown className="h-4 w-4" strokeWidth={1.5} />
-              </a>
-              <a
-                href={profile.cv}
-                download
-                className={`inline-flex h-12 items-center gap-2 rounded-lg border border-line bg-surface-2 px-5 font-medium shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] transition-[background-color,border-color,transform] duration-150 hover:border-white/15 hover:bg-[#1a1a25] active:scale-[0.98] ${focusRing}`}
-              >
-                <Download className="h-4 w-4 text-muted" strokeWidth={1.5} />
-                Download CV
-              </a>
-              <div className="ml-1 flex items-center gap-1">
+            {/* Phones: two equal buttons, then labelled social links. From sm up: one row, icon-only socials */}
+            <motion.div variants={rise} className="mt-10 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
+              <div className="grid grid-cols-2 gap-3 sm:flex">
+                <a
+                  href="#work"
+                  className={`inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-fg px-4 font-medium text-bg transition-[background-color,transform] duration-150 hover:bg-white active:scale-[0.98] sm:px-5 ${focusRing}`}
+                >
+                  See my work
+                  <ArrowDown className="h-4 w-4 max-[359px]:hidden" strokeWidth={1.5} />
+                </a>
+                <a
+                  href={profile.cv}
+                  download
+                  className={`inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-line bg-surface-2 px-4 font-medium shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] transition-[background-color,border-color,transform] duration-150 hover:border-white/15 hover:bg-[#1a1a25] active:scale-[0.98] sm:px-5 ${focusRing}`}
+                >
+                  <Download className="h-4 w-4 text-muted max-[359px]:hidden" strokeWidth={1.5} />
+                  Download CV
+                </a>
+              </div>
+              <div className="flex items-center gap-6 sm:ml-1 sm:gap-1">
                 {[
                   { href: profile.github, icon: GithubIcon, label: "GitHub" },
                   { href: profile.linkedin, icon: LinkedinIcon, label: "LinkedIn" },
@@ -88,10 +91,10 @@ export function Hero() {
                     href={href}
                     target="_blank"
                     rel="noreferrer"
-                    aria-label={label}
-                    className={`grid h-10 w-10 place-items-center rounded-lg text-muted transition-colors duration-150 hover:bg-white/5 hover:text-fg ${focusRing}`}
+                    className={`inline-flex h-10 items-center gap-2 rounded-lg text-sm text-muted transition-colors duration-150 hover:text-fg sm:w-10 sm:justify-center sm:hover:bg-white/5 ${focusRing}`}
                   >
                     <Icon className="h-[18px] w-[18px]" />
+                    <span className="sm:sr-only">{label}</span>
                   </a>
                 ))}
               </div>
