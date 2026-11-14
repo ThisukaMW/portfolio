@@ -94,7 +94,7 @@ export function Nav() {
           </a>
           <button
             onClick={() => setOpen((o) => !o)}
-            className={`grid h-9 w-9 place-items-center rounded-lg border border-line text-muted transition-colors duration-150 hover:text-fg md:hidden ${focusRing}`}
+            className={`grid h-9 w-9 place-items-center rounded-lg border border-line bg-surface-2 text-fg/80 transition-colors duration-150 hover:text-fg md:hidden ${focusRing}`}
             aria-label="Toggle menu"
             aria-expanded={open}
           >

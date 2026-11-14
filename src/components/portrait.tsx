@@ -20,22 +20,6 @@ export function SpecList() {
   );
 }
 
-// Phones: a small face crop beside the status line instead of the big card
-export function Avatar() {
-  return (
-    <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl border border-line bg-surface-2">
-      <Image
-        src={profile.photo}
-        alt={`Portrait of ${profile.name}`}
-        fill
-        preload
-        sizes="160px"
-        className="origin-[52%_16%] scale-[1.9] object-cover"
-      />
-    </div>
-  );
-}
-
 // Photo in a still frame with a small spec plate underneath
 export function Portrait() {
   return (
