@@ -132,7 +132,7 @@ export function CommandMenu() {
                       onMouseEnter={() => setActive(i)}
                       onClick={() => select(it)}
                       className={`flex h-10 w-full items-center gap-3 rounded-lg px-3 text-left text-sm ${
-                        i === active ? "bg-white/[0.07] text-fg" : "text-fg/80"
+                        i === active ? "bg-white/[0.07] text-fg" : "text-soft"
                       }`}
                     >
                       <Icon className="h-4 w-4 shrink-0 text-muted" />
