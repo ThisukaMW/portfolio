@@ -27,6 +27,17 @@ export function Reveal({
   );
 }
 
+// The stop marker from the hero map, so each section reads as the next stop on the route
+export function Eyebrow({ index, children }: { index: string; children: ReactNode }) {
+  return (
+    <p className="mb-6 flex items-center gap-3 text-sm text-soft">
+      <span aria-hidden className="h-3 w-3 rounded-full border-[2.5px] border-fg bg-bg ring-4 ring-route/25" />
+      <span className="font-mono tabular-nums text-route">{index}</span>
+      <span className="-ml-1">/ {children}</span>
+    </p>
+  );
+}
+
 export function SectionHeading({
   index,
   eyebrow,
@@ -39,15 +50,11 @@ export function SectionHeading({
   children?: ReactNode;
 }) {
   return (
-    <div className="mb-10 md:mb-16">
+    <div className="mb-12 md:mb-20">
       <Reveal>
-        <p className="mb-4 font-mono text-sm text-muted">
-          <span className="text-accent-2">{index}</span> / {eyebrow}
-        </p>
-        <h2 className="max-w-4xl text-3xl font-medium leading-[1.12] tracking-[-0.02em] text-muted md:text-5xl">
-          {title}
-        </h2>
-        {children && <div className="mt-4 max-w-2xl text-base leading-relaxed text-fg/75 md:mt-6 md:text-lg">{children}</div>}
+        <Eyebrow index={index}>{eyebrow}</Eyebrow>
+        <h2 className="display max-w-5xl text-[2rem] leading-[1.1] text-muted md:text-5xl lg:text-6xl">{title}</h2>
+        {children && <div className="mt-6 max-w-2xl text-base leading-relaxed text-soft md:mt-8 md:text-lg">{children}</div>}
       </Reveal>
     </div>
   );

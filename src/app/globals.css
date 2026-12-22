@@ -1,26 +1,42 @@
 @import "tailwindcss";
 
+/* The palette is a night map: deep water for the page, land for raised surfaces, one route colour */
 @theme inline {
-  --color-bg: #060609;
-  --color-surface: #0d0d14;
-  --color-surface-2: #13131c;
-  --color-line: rgb(255 255 255 / 0.08);
-  --color-fg: #ededf3;
-  --color-muted: #8d8da3;
-  --color-accent: #8b7bff;
-  --color-accent-2: #3ee0cf;
-  --color-accent-3: #c6f36b;
+  --color-bg: #0a1118;
+  --color-surface: #101a23;
+  --color-surface-2: #17232e;
+  --color-line: rgb(238 242 244 / 0.1);
+  --color-fg: #eef2f4;
+  --color-soft: #b3bdc6;
+  --color-muted: #8593a0;
+  --color-route: #ff6a48;
 
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-  --font-display: var(--font-geist-sans);
+  --font-display: var(--font-archivo);
 
-  --animate-marquee: marquee 40s linear infinite;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-marquee: marquee 60s linear infinite;
 }
 
 @keyframes marquee {
   to {
     transform: translateX(-50%);
+  }
+}
+
+@utility display {
+  font-family: var(--font-archivo), system-ui, sans-serif;
+  font-stretch: 114%;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+@utility focus-ring {
+  &:focus-visible {
+    outline: 2px solid var(--color-route);
+    outline-offset: 3px;
   }
 }
 
@@ -44,11 +60,12 @@ body {
   background: var(--color-bg);
   color: var(--color-fg);
   font-family: var(--font-sans), system-ui, sans-serif;
-  overflow-x: hidden;
+  /* clip, not hidden: hidden would stop the project stage from sticking */
+  overflow-x: clip;
 }
 
 ::selection {
-  background: var(--color-accent-2);
+  background: var(--color-route);
   color: var(--color-bg);
 }
 

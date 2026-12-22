@@ -12,9 +12,10 @@ Personal portfolio of **Thisuka Warsavithana**, full-stack developer (backend & 
 
 ## Highlights
 
-- Cursor-reactive particle field and 3D-tilt portrait in the hero
-- Sticky stacking project cards with per-project colour and headline metric
-- Scroll-drawn experience timeline, bento skills grid, animated counters
+- Hero map of Moratuwa on real OpenStreetMap roads, with a working round-trip planner
+  ([`src/lib/road-graph.ts`](src/lib/road-graph.ts)): click a road to close it and the route re-plans
+- One drawn, animated diagram per project on a sticky colour stage
+- Scroll-drawn experience route, animated counters
 - `Ctrl/⌘ + K` command palette
 
 ## Editing content
@@ -32,4 +33,11 @@ updates never touch the UI code.
 npm install
 npm run dev     # http://localhost:3000
 npm run build   # production build
+npm test        # route planner tests
 ```
+
+## Map data
+
+`public/map/moratuwa.json` is built by `node scripts/build-map.mjs` from OpenStreetMap.
+Map data © OpenStreetMap contributors, available under the
+[Open Database License](https://www.openstreetmap.org/copyright).

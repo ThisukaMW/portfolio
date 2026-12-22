@@ -14,11 +14,10 @@ export const sections = [
 ];
 
 const ease = [0.22, 1, 0.36, 1] as const;
-const focusRing =
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-2 focus-visible:ring-offset-2 focus-visible:ring-offset-bg";
+const focusRing = "focus-ring";
 
 export function Nav() {
-  const { scrollY } = useScroll();
+  const { scrollY, scrollYProgress } = useScroll();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<string | null>(null);
@@ -56,9 +55,9 @@ export function Nav() {
         solid ? "border-line bg-bg/85 backdrop-blur-md" : "border-transparent"
       }`}
     >
-      <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 md:px-8">
+      <nav className="mx-auto flex h-16 max-w-[1320px] items-center justify-between px-5 md:px-8">
         <a href="#top" className={`flex items-center gap-3 rounded-md text-[15px] font-medium ${focusRing}`}>
-          <span className="grid h-7 w-7 place-items-center rounded-md bg-fg text-xs font-semibold text-bg">TW</span>
+          <span className="grid h-7 w-7 place-items-center rounded-md bg-route text-xs font-semibold text-bg">TW</span>
           <span className="hidden sm:inline">Thisuka</span>
         </a>
 
@@ -69,7 +68,7 @@ export function Nav() {
                 href={`#${s.id}`}
                 aria-current={active === s.id ? "location" : undefined}
                 className={`flex h-8 items-center rounded-md px-3 text-sm transition-colors duration-150 hover:bg-white/5 hover:text-fg ${
-                  active === s.id ? "text-fg" : "text-muted"
+                  active === s.id ? "text-fg" : "text-soft"
                 } ${focusRing}`}
               >
                 {s.label}
@@ -103,6 +102,13 @@ export function Nav() {
         </div>
       </nav>
 
+      {/* How far along the page you are, drawn as the route */}
+      <motion.div
+        aria-hidden
+        style={{ scaleX: scrollYProgress }}
+        className={`absolute inset-x-0 -bottom-px h-0.5 origin-left bg-route transition-opacity duration-200 ${solid ? "opacity-100" : "opacity-0"}`}
+      />
+
       <AnimatePresence>
         {open && (
           <motion.ul
@@ -110,7 +116,7 @@ export function Nav() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -4 }}
             transition={{ duration: 0.18, ease }}
-            className="mx-auto max-w-6xl px-5 pb-4 md:hidden"
+            className="mx-auto max-w-[1320px] px-5 pb-4 md:hidden"
           >
             {sections.map((s) => (
               <li key={s.id}>

@@ -1,111 +1,124 @@
 "use client";
 
 import { ArrowUpRight } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { projects, type Project } from "@/data/portfolio";
+import { lightBtn, secondaryBtn } from "./buttons";
+import { Diagram } from "./diagrams";
 import { GithubIcon } from "./icons";
 import { Reveal, SectionHeading } from "./reveal";
 
-const focusRing =
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-2 focus-visible:ring-offset-2 focus-visible:ring-offset-surface";
-
-// The one place each project's own colour appears: its headline number
-function MetricPanel({ p }: { p: Project }) {
-  return (
-    <div className="rounded-xl border border-line bg-surface-2 p-5 lg:col-start-2 lg:row-start-1 lg:p-7">
-      <span className="font-mono text-xs text-muted">{p.name}</span>
-      <p className="mt-6 text-5xl font-medium tabular-nums tracking-[-0.03em] md:text-6xl" style={{ color: p.color }}>
-        {p.metric.value}
-      </p>
-      <p className="mt-2 text-sm text-fg/80 md:text-base">{p.metric.label}</p>
-    </div>
-  );
-}
-
-function ProjectCard({ p, i }: { p: Project; i: number }) {
+function ProjectStory({ p, i }: { p: Project; i: number }) {
   const [expanded, setExpanded] = useState(false);
 
   return (
-    <article
-      id={p.slug}
-      className="scroll-mt-20 rounded-2xl border border-line bg-surface p-2 transition-colors duration-150 hover:border-white/15"
-    >
-      {/* Phones: number, story, then stack and links. Desktop: story on the left, number with stack and links on the right */}
-      <div className="grid grid-cols-1 gap-2 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:gap-x-6">
-        <MetricPanel p={p} />
+    <article id={p.slug} className="scroll-mt-20 lg:flex lg:min-h-[88vh] lg:flex-col lg:justify-center lg:py-12">
+      {/* Phones and tablets: the drawing sits above its story. Desktop: it lives on the shared stage */}
+      <div className="mb-6 aspect-square overflow-hidden rounded-2xl p-3 sm:aspect-[16/10] sm:p-6 lg:hidden" style={{ backgroundColor: p.color }}>
+        <Diagram slug={p.slug} color={p.color} />
+      </div>
 
-        <div className="flex flex-col p-4 md:p-6 lg:col-start-1 lg:row-span-2 lg:row-start-1">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="font-mono text-sm text-muted tabular-nums">{String(i + 1).padStart(2, "0")}</span>
-            {p.badge && (
-              <span className="rounded-md border border-line px-2 py-1 font-mono text-xs leading-4 text-fg/80">{p.badge}</span>
-            )}
-          </div>
-          <h3 className="mt-4 text-2xl font-medium tracking-[-0.02em] md:text-4xl">{p.name}</h3>
-          <p className="mt-2 text-base text-muted md:text-lg">{p.title}</p>
+      <Reveal>
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-soft">
+          <span className="font-mono tabular-nums" style={{ color: p.color }}>{String(i + 1).padStart(2, "0")}</span>
+          {p.badge && <span>{p.badge}</span>}
+        </div>
+        <h3 className="display mt-3 text-4xl leading-[1.05] md:text-5xl">{p.name}</h3>
+        <p className="mt-3 text-lg text-soft">{p.title}</p>
 
-          <ul className="mt-6 space-y-3">
-            {p.points.map((pt, j) => (
-              <li
-                key={pt}
-                className={`gap-3 text-sm leading-relaxed text-fg/85 md:flex md:text-[15px] ${j >= 2 && !expanded ? "hidden" : "flex"}`}
-              >
-                <span aria-hidden className="mt-2 h-1 w-1 shrink-0 rounded-full bg-muted md:mt-2.5" />
-                {pt}
-              </li>
-            ))}
-          </ul>
-          {/* Phones show the first two points; desktop always shows them all */}
-          {p.points.length > 2 && (
-            <button
-              onClick={() => setExpanded((v) => !v)}
-              aria-expanded={expanded}
-              className={`mt-3 self-start rounded-md py-1 text-sm font-medium text-muted transition-colors duration-150 hover:text-fg md:hidden ${focusRing}`}
+        <div className="mt-6 flex flex-wrap items-baseline gap-x-4 gap-y-1 border-y border-line py-5">
+          <p className="display text-4xl tabular-nums leading-none md:text-5xl" style={{ color: p.color }}>
+            {p.metric.value}
+          </p>
+          <p className="max-w-[20rem] text-sm leading-snug text-soft md:text-base">{p.metric.label}</p>
+        </div>
+
+        <ul className="mt-6 space-y-3">
+          {p.points.map((pt, j) => (
+            <li
+              key={pt}
+              className={`gap-3 text-[15px] leading-relaxed text-fg/85 md:flex ${j >= 2 && !expanded ? "hidden" : "flex"}`}
             >
-              {expanded ? "Show less" : `Show ${p.points.length - 2} more`}
-            </button>
+              <span aria-hidden className="mt-[10px] h-1 w-1 shrink-0 rounded-full" style={{ backgroundColor: p.color }} />
+              {pt}
+            </li>
+          ))}
+        </ul>
+        {/* Phones show the first two points; desktop always shows them all */}
+        {p.points.length > 2 && (
+          <button
+            onClick={() => setExpanded((v) => !v)}
+            aria-expanded={expanded}
+            className="focus-ring mt-3 rounded-md py-1 text-sm font-medium text-soft transition-colors duration-150 hover:text-fg md:hidden"
+          >
+            {expanded ? "Show less" : `Show ${p.points.length - 2} more`}
+          </button>
+        )}
+
+        <p className="mt-6 text-sm text-muted">Built with</p>
+        <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 font-mono text-[13px] leading-6 text-soft">
+          {p.stack.map((s) => (
+            <li key={s}>{s}</li>
+          ))}
+        </ul>
+
+        <div className="mt-8 flex flex-wrap gap-3">
+          {p.live && (
+            <a href={p.live} target="_blank" rel="noreferrer" className={`${lightBtn} h-11 px-4 text-sm`}>
+              Live demo <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
+            </a>
+          )}
+          {p.github && (
+            <a href={p.github} target="_blank" rel="noreferrer" className={`${secondaryBtn} h-11 px-4 text-sm`}>
+              <GithubIcon className="h-4 w-4 text-soft" /> Source
+            </a>
           )}
         </div>
-
-        <div className="px-4 pb-4 md:px-6 md:pb-6 lg:col-start-2 lg:row-start-2 lg:px-7 lg:pt-6">
-          <p className="font-mono text-xs text-muted">Built with</p>
-          <div className="mt-3 flex flex-wrap gap-2">
-            {p.stack.map((s) => (
-              <span key={s} className="rounded-md border border-line px-2 py-1 font-mono text-xs leading-4 text-fg/80">
-                {s}
-              </span>
-            ))}
-          </div>
-
-          <div className="mt-6 flex flex-wrap gap-3">
-            {p.live && (
-              <a
-                href={p.live}
-                target="_blank"
-                rel="noreferrer"
-                className={`inline-flex h-10 items-center gap-2 rounded-lg bg-fg px-4 text-sm font-medium text-bg transition-[background-color,transform] duration-150 hover:bg-white active:scale-[0.98] ${focusRing}`}
-              >
-                Live demo <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
-              </a>
-            )}
-            <a
-              href={p.github}
-              target="_blank"
-              rel="noreferrer"
-              className={`inline-flex h-10 items-center gap-2 rounded-lg border border-line bg-surface-2 px-4 text-sm font-medium transition-[background-color,border-color,transform] duration-150 hover:border-white/15 hover:bg-[#1a1a25] active:scale-[0.98] ${focusRing}`}
-            >
-              <GithubIcon className="h-4 w-4 text-muted" /> Source
-            </a>
-          </div>
-        </div>
-      </div>
+      </Reveal>
     </article>
   );
 }
 
-export function Projects() {
+// Desktop only: one coloured stage stays put while the stories scroll past it
+function Stage({ active }: { active: number }) {
   return (
-    <section id="work" className="relative mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-32">
+    <div className="hidden lg:block">
+      <div
+        className="sticky top-24 grid h-[calc(100svh-8rem)] max-h-[820px] place-items-center overflow-hidden rounded-3xl transition-colors duration-500"
+        style={{ backgroundColor: projects[active].color }}
+      >
+        {projects.map((p, i) => (
+          <div
+            key={p.slug}
+            className={`absolute inset-8 transition-opacity duration-300 xl:inset-10 ${i === active ? "opacity-100" : "opacity-0"}`}
+          >
+            <Diagram slug={p.slug} color={p.color} active={i === active} hidden={i !== active} />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export function Projects() {
+  const list = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(0);
+
+  // The story crossing the middle of the screen owns the stage
+  useEffect(() => {
+    const items = [...list.current!.children];
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) if (e.isIntersecting) setActive(items.indexOf(e.target));
+      },
+      { rootMargin: "-50% 0px -50% 0px" },
+    );
+    items.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+
+  return (
+    <section id="work" className="relative mx-auto max-w-[1320px] px-5 py-20 md:px-8 md:py-28">
       <SectionHeading
         index="02"
         eyebrow="Selected work"
@@ -115,16 +128,17 @@ export function Projects() {
           </>
         }
       >
-        Each one has its source public, most are live, and every one was built around a hard constraint: route optimisation,
+        All but one have their source public, most are live, and every one was built around a hard constraint: route optimisation,
         fairness in ML decisions, models that drift, retrieval quality, cryptographic trust, or working with no signal at all.
       </SectionHeading>
 
-      <div className="space-y-4 md:space-y-6">
-        {projects.map((p, i) => (
-          <Reveal key={p.slug}>
-            <ProjectCard p={p} i={i} />
-          </Reveal>
-        ))}
+      <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-16 xl:gap-24">
+        <div ref={list} className="space-y-20 lg:space-y-0">
+          {projects.map((p, i) => (
+            <ProjectStory key={p.slug} p={p} i={i} />
+          ))}
+        </div>
+        <Stage active={active} />
       </div>
     </section>
   );

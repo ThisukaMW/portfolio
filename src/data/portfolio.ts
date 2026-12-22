@@ -41,7 +41,7 @@ export type Project = {
   metric: { value: string; label: string };
   stack: string[];
   points: string[];
-  github: string;
+  github?: string;
   live?: string;
 };
 
@@ -62,6 +62,21 @@ export const projects: Project[] = [
     ],
     github: "https://github.com/ThisukaMW/ResolveX",
     live: "https://resolvex-app.vercel.app/",
+  },
+  {
+    slug: "waggledock",
+    name: "WaggleDock",
+    title: "Crew coordination for warehouse loading docks",
+    badge: "2nd Runner-up · NEXUS 2026 Ideathon",
+    color: "#c8dc4f",
+    metric: { value: "98.4%", label: "of trucks left on time in simulated busy shifts" },
+    stack: ["Python", "JavaScript", "HTML", "CSS", "Pyodide", "pytest", "Vercel"],
+    points: [
+      "Main developer in a 3-person team: built a simulator and a honeybee-inspired rule that suggests where each worker should go next, shown in a web dashboard that runs Python in the browser.",
+      "In simulated busy shifts, 98.4% of trucks left on time, against 81.6% under an hourly supervisor (100 test runs), backed by 281 automated tests.",
+      "After the competition, made the rule weigh walking time: in simulated busy shifts, workers move less than half as often, and with slow walks on-time trucks rose from 55.7% to 91.1%.",
+    ],
+    live: "https://waggledock.vercel.app",
   },
   {
     slug: "freshroute",
@@ -143,7 +158,6 @@ export const projects: Project[] = [
       "Live Leaflet/OpenStreetMap incident map fed by Firestore listeners, with duplicate-coordinate detection.",
     ],
     github: "https://github.com/ThisukaMW/Disaster_Management",
-    live: "https://disaster-management-app-host.web.app/",
   },
 ];
 
@@ -225,13 +239,14 @@ export const marquee = [
 export type Achievement = {
   title: string;
   org: string;
-  kind: "win" | "final" | "award";
+  kind: "win" | "runner-up" | "final" | "award";
   // slug of the project built for it, linked from the Wins section
   project?: string;
 };
 
 export const achievements: Achievement[] = [
   { title: "CodeArena'26 Champions", org: "KDU × Dialog Axiata PLC", kind: "win", project: "resolvex" },
+  { title: "NEXUS 2026 Ideathon, 2nd Runner-up", org: "Rotaract Club, University of Moratuwa", kind: "runner-up", project: "waggledock" },
   { title: "TensorForge 2.0 Finalist", org: "AI Engineering & MLOps Buildathon · KDU × Ascentic", kind: "final", project: "rakshaka" },
   { title: "GenZipher 1.0 Finalist", org: "UCSC × CSSL", kind: "final", project: "genzipher" },
   { title: "DEV{thon} 3.0 Finalist", org: "Leo Club, University of Moratuwa", kind: "final" },
